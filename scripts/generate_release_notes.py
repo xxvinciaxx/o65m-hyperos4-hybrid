@@ -93,6 +93,7 @@ PUBLISHED_MODULE_DIRS: list[tuple[str, str]] = [
     ("astrolink-o65m", "astrolink"),
     ("audio-probe-o65m", "audio_probe"),
     ("music-player-o65m", "music_player"),
+    ("bandauth-o65m", "bandauth"),
 ]
 
 
@@ -555,6 +556,7 @@ def render_release_notes(
 - `astrolink-{v.get('astrolink', '?')}.canopus`：**Astrolink 蓝牙直连通信（测试）**（BLE 设备发现与双向 L2CAP LE CoC 直连，Rust 原生模块）
 - `music_player-{v.get('music_player', '?')}.canopus`：本地音乐播放器。
 - `audio_probe-{v.get('audio_probe', '?')}.canopus`：**纯音频扬声器探针（测试用）**（`mediad` 纯音频 440Hz 测试与硬浮点音量验证）
+- `bandauth-{v.get('bandauth', '?')}.canopus`：**BandAuth 双重验证**（TOTP / Steam Guard 验证码查看器，条目经 AstroBox BandAuth 管理器导入；移植自 qihe114514/BandAuth，GPL-3.0）
 
 #### 4. 其他配套文件与 Docker 面板
 
@@ -591,6 +593,7 @@ Both variants include HyperOS 4 hybrid assets (829 zero-decompression hot-UI/wid
 - `astrolink-{v.get('astrolink', '?')}.canopus` — Companion BLE discovery & bidirectional L2CAP LE CoC link (Rust, preview)
 - `music_player-{v.get('music_player', '?')}.canopus` — Local music player.
 - `audio_probe-{v.get('audio_probe', '?')}.canopus` — Direct `mediad` speaker audio pipeline probe (preview)
+- `bandauth-{v.get('bandauth', '?')}.canopus` — BandAuth two-factor authenticator (TOTP / Steam Guard codes; entries managed from the AstroBox BandAuth plugin; port of qihe114514/BandAuth, GPL-3.0)
 
 ### Companion Assets
 - QuickApps: `com.canopus.store.release.*.rpk`, `com.hrv.o65m.release.*.rpk`, `com.dbg.o65m.release.*.rpk`

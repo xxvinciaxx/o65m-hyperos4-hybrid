@@ -1,0 +1,25 @@
+schema = 1
+
+[module]
+id = "bandauth"
+version = "1.3.4"
+version_code = 15
+kind = "target"
+language = "rust"
+lifecycle = "resident-after-activation"
+canopus_abi = "2"
+description = "BandAuth TOTP/Steam authenticator for REDMI Watch 5 eSIM (o65m 3.110.078), Managed UI home-screen app; entries managed from the AstroBox BandAuth plugin"
+
+[build]
+sources = ["Cargo.toml"]
+# Benign ASCII slice in ModuleDescriptorV1.target_id
+# ("redmi-watch-5-esim-3.110.078"): "i-wa" = 0x61772d69 falls inside the
+# o65m firmware range [0x605C0000, 0x61AB6000). Verified by the .data
+# pre-flight scanner in AGENTS.md section 6.1; not a firmware address.
+allowed_constants = ["0x61772d69"]
+
+[resources]
+files = ["resources/bandauth_launcher.bin"]
+
+[targets]
+include = ["redmi-watch-5-esim-3.110.078"]

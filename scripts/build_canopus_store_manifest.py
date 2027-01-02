@@ -60,6 +60,12 @@ MODULE_DISPLAY_META: dict[str, dict[str, object]] = {
         "requires_uiboost": False,
         "order": 30,
     },
+    "bandauth": {
+        "title": "BandAuth 双重验证",
+        "description": "手表主屏幕直接查看 TOTP / Steam Guard 双重验证代码，详情页带服务图标与剩余时间进度条；条目在 AstroBox 的 BandAuth 管理器里导入管理（移植自小米手环版 BandAuth，原作者其核）。密钥明文保存在手表本地，请妥善保管设备与导入备份。",
+        "requires_uiboost": False,
+        "order": 50,
+    },
     "rec_export": {
         "title": "录音机导出服务",
         "description": "支持手表端一键经 bt-net 高速导出原厂录音（100-150 KB/s，手机 Termux/电脑零依赖直收，无需 Docker），并兼容 BLE L2 0x43 插件拉取。",

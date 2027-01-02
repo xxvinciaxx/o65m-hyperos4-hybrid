@@ -52,7 +52,8 @@ def changed_modules(paths: list[str]) -> list[str] | None:
 
 RUST_TOOLCHAIN_IF = (
     "needs.plan.outputs.mode == 'firmware' || "
-    "contains(format(',{0},', needs.plan.outputs.changed), ',astrolink,')"
+    "contains(format(',{0},', needs.plan.outputs.changed), ',astrolink,') || "
+    "contains(format(',{0},', needs.plan.outputs.changed), ',bandauth,')"
 )
 RUSTC_VERSION_STEP = {
     "name": "Record Rust compiler version",

@@ -1,0 +1,47 @@
+[package]
+name = "bandauth"
+version = "1.3.4"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "BandAuth TOTP authenticator Canopus module for REDMI Watch 5 eSIM (o65m)"
+
+[lib]
+crate-type = ["staticlib"]
+
+[features]
+default = []
+device = [
+    "dep:canopus-abi",
+    "dep:canopus-runtime",
+    "dep:canopus-target-generated",
+]
+target-redmi-watch-5-esim-3-110-078 = [
+    "device",
+    "canopus-target-generated/target-redmi-watch-5-esim-3-110-078",
+]
+
+[dependencies]
+bandtotp-core = { path = "core" }
+heapless = "0.8"
+
+[build-dependencies]
+toml = "1"
+
+# SDK crates come from the xxvinciaxx/Canopus feat/o65m checkout. In this
+# repository CI checks it out as _canopus/ at the repo root; for a local
+# build, symlink _canopus -> your Canopus checkout (see README.md).
+# canopus-target-generated is only used for the verified firmware
+# clock_gettime binding; the UI itself is pure Managed UI.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+canopus-abi = { path = "../../../_canopus/sdk/rust/canopus-abi", optional = true }
+canopus-runtime = { path = "../../../_canopus/sdk/rust/canopus-runtime", optional = true }
+canopus-target-generated = { path = "../../../_canopus/sdk/rust/canopus-target-generated", optional = true, default-features = false }
+
+[workspace]
+exclude = ["core"]
+
+[profile.release]
+panic = "abort"
+opt-level = "z"
+lto = "thin"
+codegen-units = 1
